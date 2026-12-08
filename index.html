@@ -341,10 +341,23 @@ src="https://www.facebook.com/tr?id=1537198934990631&ev=PageView&noscript=1"
         });
     </script>
 <script>
-document.getElementById("telegram-link").addEventListener("click", function () {
-  if (typeof fbq === "function") {
-    fbq('track', 'Subscribe');
-  }
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("telegram-link");
+
+    if (!btn) return;
+
+    btn.addEventListener("click", function (e) {
+
+        if (!e.isTrusted) {
+            e.preventDefault();
+            return;
+        }
+
+        if (typeof fbq === "function") {
+            fbq('trackCustom', 'Subscribe');
+        }
+
+    });
 });
 </script>
 </body></html>
